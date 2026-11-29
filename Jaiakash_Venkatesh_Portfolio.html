@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Jaiakash Venkatesh — Business &amp; Financial Data Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Clean White & Soft Ice Blue */
+      --background: #ffffff;
+      --surface-container-low: #f2f8fb;     /* Soft Ice Blue wash */
+      --surface-container: #e4f0f6;         /* Soft Ice Blue filled panels */
+      --surface-container-high: #d5e7f0;    /* Active / hover tint */
+
+      /* Text */
+      --on-surface: #13232c;                /* Deep slate ink */
+      --on-surface-variant: #445a66;        /* Muted slate for ledes & captions */
+
+      /* Rules */
+      --outline: #79929e;                   /* Control borders */
+      --outline-variant: #d4e3eb;           /* Hairline dividers & card borders */
+
+      /* Accents — Deep Teal */
+      --primary: #0b6b78;                   /* Deep Teal primary accent */
+      --primary-hover: #085560;             /* Darker Deep Teal hover */
+      --on-primary: #ffffff;
+      --primary-container: #e1f0f5;         /* Soft Ice Blue / Teal tint */
+      --on-primary-container: #07464f;      /* Accessible dark teal text */
+      --secondary: #1b5e3b;                 /* Deep green for verified / core chips */
+      --secondary-container: #e5f3eb;       /* Soft sage fill */
+      --tertiary: #2a7b4f;                  /* Positive status bar */
+      --warning-container: #fdf4e3;         /* Warm amber tint for learning */
+      --warning-ink: #7a4b00;               /* Accessible amber text */
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic & focus */
+      --positive: #1b5e3b;
+      --warning: #9a5d00;
+      --focus: #0b6b78;
+
+      /* Data series */
+      --data-1: #0b6b78;                    /* Deep Teal */
+      --data-2: #2a7b4f;                    /* Positive green */
+      --data-3: #b86e00;                    /* Watch amber */
+      --data-4: #4c648e;                    /* Cool slate indigo */
+      --data-context: #b4c8d2;              /* Budget / context bars */
+
+      /* Typography — Manrope & Inter */
+      --font-headline: 'Manrope', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Manrope', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(2.15rem, 1.45rem + 2.4vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+      --body-size: clamp(0.975rem, 0.94rem + 0.18vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Vitals treatments) */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(19, 35, 44, 0.04), 0 8px 20px rgba(19, 35, 44, 0.04);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .page-grid * { min-width: 0; }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      transition: color var(--dur-micro) var(--ease-out), text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration-thickness: 2.5px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: var(--card-border);
+      background-color: var(--background);
+      padding: var(--space-md) 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .brand-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+    .header-nav-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .main-nav a {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 2px;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .main-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .social-icon-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .icon-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .icon-link-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Section rhythm */
+    .section {
+      padding: var(--space-2xl) 0;
+    }
+    .section-soft {
+      background-color: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+      max-width: 72ch;
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-lede {
+      font-size: 1.05rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    .hero-section {
+      padding: var(--space-2xl) 0 var(--space-xl) 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 5px 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      line-height: 1.25;
+    }
+    .chip[data-tone="info"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-tone="neutral"] {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+    }
+    .chip[data-tone="learning"] {
+      background-color: var(--warning-container);
+      color: var(--warning-ink);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .hero-title span {
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: 1.075rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: var(--on-primary);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+      color: var(--primary-hover);
+    }
+
+    /* Hero Snapshot Panel */
+    .snapshot-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .snapshot-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .snapshot-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .snapshot-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+    }
+    .snapshot-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .snapshot-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .snapshot-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Summary Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .metric-caption {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Professional Summary & Categorised Skills */
+    .summary-skills-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .summary-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .summary-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .summary-card p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+    .summary-card p:last-child { margin-bottom: 0; }
+
+    .skills-categories {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .skill-tier-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .skill-tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .skill-tier-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .badge-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .skill-badge[data-tier="core"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--surface-container-high);
+    }
+    .skill-badge[data-tier="working"] {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .skill-badge[data-tier="learning"] {
+      background-color: var(--warning-container);
+      color: var(--warning-ink);
+      border-color: var(--outline-variant);
+    }
+
+    /* Interactive Model Preview (Data Explorer inside Narrative) */
+    .model-preview-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .model-preview-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .model-preview-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 4px 0;
+      color: var(--on-surface);
+    }
+    .model-preview-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .segmented-switch {
+      display: inline-flex;
+      gap: var(--space-xs);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 4px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .model-preview-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-panel {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+    .table-panel {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .table-caption {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.825rem;
+    }
+    table.data-table th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: var(--card-border);
+    }
+    table.data-table th.num,
+    table.data-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: var(--card-border);
+      color: var(--on-surface);
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table td.highlight-cell {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Project Filter & Cards */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .filter-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .project-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .project-card[data-hidden="true"] {
+      display: none;
+    }
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .project-domain {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .project-metric-pill {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+    }
+    .project-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .project-desc {
+      font-size: 0.925rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .project-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-mini-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kpi-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tool-tag {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+    }
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      flex-wrap: wrap;
+    }
+    .drive-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--primary);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 6px 12px;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .drive-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+    .plain-url-box {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 6px 10px;
+      word-break: break-all;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .action-toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 50;
+      background-color: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--rounded);
+      box-shadow: var(--card-lift);
+      max-width: min(440px, calc(100vw - 2rem));
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .action-toast[data-visible="true"] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Experience Cards */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .exp-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .exp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xs);
+    }
+    .exp-org {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .exp-role {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.925rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .exp-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.925rem;
+    }
+    .exp-list li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Credentials Grid */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cred-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .cred-issuer {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .cred-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .cred-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-top: var(--space-xs);
+    }
+    .cred-code {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Education & Recruiter Contact */
+    .edu-contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .edu-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .edu-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .edu-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .edu-degree {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.075rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .edu-score {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .edu-school {
+      color: var(--on-surface-variant);
+      font-size: 0.925rem;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .contact-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .contact-panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .contact-panel p {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+    }
+    .contact-rows {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .contact-row {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.925rem;
+    }
+    .contact-info i {
+      color: var(--primary);
+    }
+    .copy-btn {
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.78rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .copy-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .copy-status {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25em;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--card-border);
+      padding: var(--space-xl) 0;
+      background-color: var(--background);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .summary-skills-grid,
+      .model-preview-body,
+      .edu-contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 var(--space-md); }
+      .section { padding: var(--space-xl) 0; }
+      .header-nav-group { width: 100%; justify-content: space-between; }
+      .contact-panel { padding: var(--space-lg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-lockup">
+          <a href="#top" class="brand-name">Jaiakash Venkatesh</a>
+          <span class="brand-role">BBA Graduate (2023–2026) · Financial &amp; Data Analytics</span>
+        </div>
+        <div class="header-nav-group">
+          <nav class="main-nav" aria-label="Primary navigation">
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#credentials">Credentials</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="social-icon-row">
+            <button type="button" class="icon-link-btn" onclick="copyExternalDestination('https://github.com/jaiakash932-boop', 'GitHub profile URL', this)" aria-label="Copy Jaiakash Venkatesh GitHub profile URL" title="https://github.com/jaiakash932-boop">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>GitHub</span>
+            </button>
+            <button type="button" class="icon-link-btn" onclick="copyExternalDestination('https://www.linkedin.com/in/jai-akash-venkatesh-54697526b', 'LinkedIn profile URL', this)" aria-label="Copy Jaiakash Venkatesh LinkedIn profile URL" title="https://www.linkedin.com/in/jai-akash-venkatesh-54697526b">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO & SUMMARY METRICS -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-badge-row">
+                <span class="chip">Open to Entry-Level Analyst Roles</span>
+                <span class="chip" data-tone="info">BBA 2023–2026 · Dharmapuri, India</span>
+              </div>
+              <h1 class="hero-title">
+                Turning raw financial and operational datasets into <span>decision-ready intelligence</span>.
+              </h1>
+              <p class="hero-lede">
+                I am <strong>Jaiakash Venkatesh</strong>, a Bachelor of Business Administration graduate specialising in
+                financial modelling, MIS reporting, Power BI dashboarding, and Python analytics. I build auditable
+                valuation workbooks, variance monitors, and cohort churn models for finance and analytics teams.
+              </p>
+              <div class="hero-actions">
+                <a class="btn-primary" href="#projects">
+                  <i data-lucide="folder-kanban" width="18" height="18" aria-hidden="true"></i>
+                  <span>Explore 8 Portfolio Projects</span>
+                </a>
+                <a class="btn-secondary" href="#contact">
+                  <i data-lucide="mail" width="18" height="18" aria-hidden="true"></i>
+                  <span>Recruiter Contact</span>
+                </a>
+                <button type="button" class="icon-link-btn" onclick="copyExternalDestination('https://github.com/jaiakash932-boop', 'GitHub profile URL', this)" aria-label="Copy GitHub repository portfolio URL" title="https://github.com/jaiakash932-boop">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </button>
+                <button type="button" class="icon-link-btn" onclick="copyExternalDestination('https://www.linkedin.com/in/jai-akash-venkatesh-54697526b', 'LinkedIn profile URL', this)" aria-label="Copy LinkedIn profile URL" title="https://www.linkedin.com/in/jai-akash-venkatesh-54697526b">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  </svg>
+                  <span>LinkedIn</span>
+                </button>
+              </div>
+            </div>
+
+            <aside class="snapshot-panel" aria-label="Candidate overview">
+              <div class="snapshot-heading">
+                <span>Candidate Readiness Snapshot</span>
+                <span class="chip" data-tone="info">Fresher</span>
+              </div>
+              <div class="snapshot-list">
+                <div class="snapshot-item">
+                  <span class="snapshot-label">Degree</span>
+                  <span class="snapshot-val">BBA (2023–2026) · 64.92%</span>
+                </div>
+                <div class="snapshot-item">
+                  <span class="snapshot-label">Target Roles</span>
+                  <span class="snapshot-val">Financial, Business &amp; BI Analyst</span>
+                </div>
+                <div class="snapshot-item">
+                  <span class="snapshot-label">Primary Stack</span>
+                  <span class="snapshot-val">Excel, Power BI (DAX), Python</span>
+                </div>
+                <div class="snapshot-item">
+                  <span class="snapshot-label">Practical Exposure</span>
+                  <span class="snapshot-val">3 Virtual Analytics &amp; IB Experiences</span>
+                </div>
+                <div class="snapshot-item">
+                  <span class="snapshot-label">Location</span>
+                  <span class="snapshot-val">Dharmapuri, Tamil Nadu</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Summary Metrics Strip -->
+          <div class="metrics-grid" aria-label="Portfolio summary metrics">
+            <article class="status-card" data-status="ok">
+              <p class="metric-label">Portfolio Projects</p>
+              <p class="metric-value">8 Applied Cases</p>
+              <p class="metric-caption">DCF valuations, margin dashboards, BI reports, and ML churn models.</p>
+            </article>
+            <article class="status-card">
+              <p class="metric-label">Flagship DCF Models</p>
+              <p class="metric-value">¥1.81T &amp; $46.26B</p>
+              <p class="metric-caption">Enterprise Value modelled across Capcom (¥) and Nintendo ($) IB workbooks.</p>
+            </article>
+            <article class="status-card">
+              <p class="metric-label">Margin Dashboard Scope</p>
+              <p class="metric-value">$48.7M Net Sales</p>
+              <p class="metric-caption">Actuals vs. budget variance across 5 segments, 6 products, and 5 countries.</p>
+            </article>
+            <article class="status-card" data-status="ok">
+              <p class="metric-label">ML Classification</p>
+              <p class="metric-value">79.63% Accuracy</p>
+              <p class="metric-caption">Logistic Regression churn prediction paired with Python cohort heatmaps.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROFESSIONAL SUMMARY & CATEGORISED SKILLS GRID -->
+      <section id="skills" class="section section-soft">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Capability Profile</span>
+            <h2 class="section-title">Commercial grounding paired with structured analytical execution.</h2>
+            <p class="section-lede">
+              Capabilities are grouped transparently by practical depth—no arbitrary percentage bars—reflecting hands-on
+              deliverables across Excel financial models, Power BI reporting, and Python scripts.
+            </p>
+          </div>
+
+          <div class="summary-skills-grid">
+            <div class="summary-card">
+              <h3>Professional Summary</h3>
+              <p>
+                Bachelor of Business Administration graduate from Government Arts College, Dharmapuri, experienced in
+                turning raw multi-source datasets into accurate, reconciled management reports and valuation workbooks.
+              </p>
+              <p>
+                Across virtual internships at <strong>Incline Rise</strong> and <strong>Datheon</strong>, as well as
+                investment banking simulations, I have built automated Power Query M transformation pipelines, engineered
+                DAX KPIs, analysed corporate financial statements, and constructed auditable 3-statement and DCF models.
+              </p>
+              <p>
+                Ready to contribute immediately in entry-level <strong>Financial Analyst</strong>,
+                <strong>Business Analyst</strong>, <strong>MIS Reporting</strong>, or <strong>BI Analyst</strong> teams.
+              </p>
+            </div>
+
+            <div class="skills-categories">
+              <div class="skill-tier-card">
+                <div class="skill-tier-head">
+                  <h3 class="skill-tier-title">Core Skills</h3>
+                  <span class="chip">Production-Ready</span>
+                </div>
+                <div class="badge-cluster">
+                  <span class="skill-badge" data-tier="core">Microsoft Excel (Financial Modelling &amp; DCF)</span>
+                  <span class="skill-badge" data-tier="core">Power Query M &amp; PivotTables</span>
+                  <span class="skill-badge" data-tier="core">Microsoft Power BI (DAX &amp; Data Modelling)</span>
+                  <span class="skill-badge" data-tier="core">Financial Statement &amp; Ratio Analysis</span>
+                  <span class="skill-badge" data-tier="core">MIS Reporting &amp; Budget Variance</span>
+                  <span class="skill-badge" data-tier="core">KPI Dashboard Design</span>
+                </div>
+              </div>
+
+              <div class="skill-tier-card">
+                <div class="skill-tier-head">
+                  <h3 class="skill-tier-title">Working Knowledge</h3>
+                  <span class="chip" data-tone="info">Applied in Projects</span>
+                </div>
+                <div class="badge-cluster">
+                  <span class="skill-badge" data-tier="working">Python (pandas, seaborn, matplotlib)</span>
+                  <span class="skill-badge" data-tier="working">Scikit-learn (Logistic Regression)</span>
+                  <span class="skill-badge" data-tier="working">Trading Comparables &amp; WACC Sensitivity</span>
+                  <span class="skill-badge" data-tier="working">Cohort Retention &amp; Churn Analytics</span>
+                  <span class="skill-badge" data-tier="working">Exploratory Data Analysis (EDA)</span>
+                  <span class="skill-badge" data-tier="working">GitHub Project Documentation</span>
+                </div>
+              </div>
+
+              <div class="skill-tier-card">
+                <div class="skill-tier-head">
+                  <h3 class="skill-tier-title">Currently Learning</h3>
+                  <span class="chip" data-tone="learning">Continuous Upskilling</span>
+                </div>
+                <div class="badge-cluster">
+                  <span class="skill-badge" data-tier="learning">SQL Querying &amp; Relational Joins</span>
+                  <span class="skill-badge" data-tier="learning">Automated ETL &amp; Data Quality Checks</span>
+                  <span class="skill-badge" data-tier="learning">Advanced Corporate Valuation Cases</span>
+                  <span class="skill-badge" data-tier="learning">Applied ML Feature Engineering</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FEATURED ANALYTICAL & VALUATION PROJECTS -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Featured Work</span>
+            <h2 class="section-title">Eight valuation, BI, and predictive analytics deliverables.</h2>
+            <p class="section-lede">
+              Inspect the interactive flagship model breakdown below, filter projects by discipline, or open the shared
+              Google Drive repository for full workbooks, scripts, and dashboards.
+            </p>
+          </div>
+
+          <!-- Interactive Data Explorer for Capcom DCF & Corporate Margin Dashboard -->
+          <div class="model-preview-box" aria-label="Interactive workbook data preview">
+            <div class="model-preview-top">
+              <div>
+                <h3 class="model-preview-title" id="preview-title">Capcom Co., Ltd. — 3-Statement &amp; DCF Trajectory (FY2025A–FY2031E)</h3>
+                <p class="model-preview-sub" id="preview-sub">
+                  Source: Capcom IFRS Financial Results &amp; DCF Model (¥ million) · Implied EV ¥1.81T · Target Price ¥4,565 (+4.77% upside)
+                </p>
+              </div>
+              <div class="segmented-switch" role="group" aria-label="Select flagship workbook preview">
+                <button type="button" class="seg-btn" id="btn-mode-capcom" aria-pressed="true" onclick="switchModelPreview('capcom')">
+                  Capcom DCF (¥1.81T EV)
+                </button>
+                <button type="button" class="seg-btn" id="btn-mode-margin" aria-pressed="false" onclick="switchModelPreview('margin')">
+                  Corporate Margin ($48.7M)
+                </button>
+              </div>
+            </div>
+
+            <div class="model-preview-body">
+              <div class="chart-panel">
+                <div class="chart-wrap">
+                  <canvas id="portfolioChart" aria-label="Interactive financial model chart"></canvas>
+                </div>
+              </div>
+              <div class="table-panel" id="preview-table-container">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Filter Bar -->
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="filterProjects('all')">All Projects (8)</button>
+              <button type="button" class="filter-btn" data-filter="valuation" aria-pressed="false" onclick="filterProjects('valuation')">Financial Modelling &amp; DCF (2)</button>
+              <button type="button" class="filter-btn" data-filter="bi" aria-pressed="false" onclick="filterProjects('bi')">BI &amp; Margin Dashboards (3)</button>
+              <button type="button" class="filter-btn" data-filter="python" aria-pressed="false" onclick="filterProjects('python')">Python, ML &amp; EDA (3)</button>
+            </div>
+            <span class="filter-count" id="project-count-label">Showing 8 of 8 projects</span>
+          </div>
+
+          <!-- 8 Project Cards -->
+          <div class="projects-grid" id="projects-grid">
+            <!-- 1. Capcom DCF -->
+            <article class="project-card" data-category="valuation">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">Financial Modelling · Valuation</span>
+                  <span class="project-metric-pill">¥1.81T EV</span>
+                </div>
+                <h3 class="project-title">Capcom Co., Ltd. — Integrated 3-Statement &amp; DCF Valuation</h3>
+                <p class="project-desc">
+                  Built a full IFRS 3-statement forecast (FY2027E–FY2031E) from FY2025A–FY2026A actuals with working
+                  capital, PP&amp;E, and WACC (5.06%) sensitivity matrix valuing equity at ¥1.91T (¥4,565/share vs. ¥4,357 spot).
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">Enterprise Value</span>
+                    <span class="kpi-mini-val">¥1,806,705M</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">Implied Upside</span>
+                    <span class="kpi-mini-val">+4.77% (1.5% TGR)</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Microsoft Excel</span>
+                  <span class="tool-tag">3-Statement Model</span>
+                  <span class="tool-tag">WACC &amp; Sensitivity</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 2. Nintendo IB Valuation -->
+            <article class="project-card" data-category="valuation">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">Investment Banking · Valuation</span>
+                  <span class="project-metric-pill">$46.26B EV</span>
+                </div>
+                <h3 class="project-title">Nintendo Co., Ltd. — IB DCF Valuation &amp; Trading Comparables</h3>
+                <p class="project-desc">
+                  Developed an investment-banking style valuation combining historical financial analysis, driver-based
+                  revenue and EBITDA projections, discounted cash flow modelling ($46.26B EV), and peer trading comps.
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">Modelled EV</span>
+                    <span class="kpi-mini-val">$46.26B</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">Methodology</span>
+                    <span class="kpi-mini-val">DCF + Peer Comps</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Microsoft Excel</span>
+                  <span class="tool-tag">Yahoo Finance</span>
+                  <span class="tool-tag">Trading Comps</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 3. Corporate Financial Margin Dashboard -->
+            <article class="project-card" data-category="bi">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">FP&amp;A · Variance Dashboard</span>
+                  <span class="project-metric-pill">$48.7M Sales</span>
+                </div>
+                <h3 class="project-title">Corporate Financial &amp; Margin Performance Executive Dashboard</h3>
+                <p class="project-desc">
+                  Executive actuals-vs-budget variance monitor across 5 segments, 6 products, and 5 countries. Tracked
+                  $48.76M net sales (+0.7% vs. budget), 13.77% operating margin (+86 bps), and Enterprise discount erosion.
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">Operating Profit</span>
+                    <span class="kpi-mini-val">$6.71M (+$461K)</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">Operating Margin</span>
+                    <span class="kpi-mini-val">13.77% (+86 bps)</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Excel</span>
+                  <span class="tool-tag">Variance Analysis</span>
+                  <span class="tool-tag">Discount Impact</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 4. Telco Churn ML -->
+            <article class="project-card" data-category="python">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">Machine Learning · Retention</span>
+                  <span class="project-metric-pill">79.63% Accuracy</span>
+                </div>
+                <h3 class="project-title">Telco Customer Churn — Logistic Regression ML &amp; Cohort Analysis</h3>
+                <p class="project-desc">
+                  Trained a scikit-learn Logistic Regression classifier achieving 79.63% test accuracy alongside Python
+                  cohort retention matrices and heatmaps quantifying tenure drop-offs and portfolio churn drivers.
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">Model Accuracy</span>
+                    <span class="kpi-mini-val">79.63%</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">Diagnostics</span>
+                    <span class="kpi-mini-val">Cohort Heatmaps</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Python</span>
+                  <span class="tool-tag">scikit-learn</span>
+                  <span class="tool-tag">pandas &amp; seaborn</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 5. E-Commerce Analytics -->
+            <article class="project-card" data-category="bi">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">Business Intelligence · Risk MIS</span>
+                  <span class="project-metric-pill">Multi-Page BI</span>
+                </div>
+                <h3 class="project-title">E-Commerce Churn Risk &amp; Operational Bottleneck Analysis</h3>
+                <p class="project-desc">
+                  Designed an interactive Power BI performance management suite tracking fulfilment bottlenecks, SLA delays,
+                  and customer churn risk indicators to support proactive operational intervention.
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">ETL Layer</span>
+                    <span class="kpi-mini-val">Power Query M</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">Focus</span>
+                    <span class="kpi-mini-val">Churn &amp; Bottlenecks</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Power BI</span>
+                  <span class="tool-tag">DAX Measures</span>
+                  <span class="tool-tag">Risk MIS</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 6. Retail Sales Analytics -->
+            <article class="project-card" data-category="bi">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">Power BI · Commercial Analytics</span>
+                  <span class="project-metric-pill">$2.30M Sales</span>
+                </div>
+                <h3 class="project-title">Retail Sales Analytics Report (Superstore)</h3>
+                <p class="project-desc">
+                  Interactive Power BI Desktop executive report evaluating $2.30M sales, $286.4K profit (12.47% margin),
+                  5K orders, and 46.88% YoY growth across segments, US regions, categories, and shipping modes.
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">Profit Margin</span>
+                    <span class="kpi-mini-val">12.47% ($286.4K)</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">YoY Growth</span>
+                    <span class="kpi-mini-val">+46.88% (AOV $458.6)</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Power BI Desktop</span>
+                  <span class="tool-tag">DAX KPIs</span>
+                  <span class="tool-tag">Discount Analysis</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 7. Superstore EDA -->
+            <article class="project-card" data-category="python">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">Exploratory Data Analysis</span>
+                  <span class="project-metric-pill">Margin Diagnostics</span>
+                </div>
+                <h3 class="project-title">Superstore Exploratory Data Analysis (EDA)</h3>
+                <p class="project-desc">
+                  Structured exploratory analysis profiling discount thresholds (15.62% average discount), loss-making
+                  sub-categories, regional profit dispersion, and order-volume patterns across customer segments.
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">Avg Discount</span>
+                    <span class="kpi-mini-val">15.62%</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">Units Analysed</span>
+                    <span class="kpi-mini-val">38K Items / 5K Orders</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Python</span>
+                  <span class="tool-tag">pandas</span>
+                  <span class="tool-tag">Visualisation</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 8. Top Songs Duration Analysis -->
+            <article class="project-card" data-category="python">
+              <div>
+                <div class="project-top">
+                  <span class="project-domain">Descriptive Analytics · Trends</span>
+                  <span class="project-metric-pill">Distribution Study</span>
+                </div>
+                <h3 class="project-title">Top Songs Duration &amp; Trend Analysis</h3>
+                <p class="project-desc">
+                  Quantitative breakdown of track-duration distributions, central tendency, outliers, and year-over-year
+                  format shifts using data cleaning, summary statistics, and clear visual storytelling.
+                </p>
+              </div>
+              <div>
+                <div class="project-kpis">
+                  <div>
+                    <span class="kpi-mini-label">Methods</span>
+                    <span class="kpi-mini-val">Descriptive Stats</span>
+                  </div>
+                  <div>
+                    <span class="kpi-mini-label">Output</span>
+                    <span class="kpi-mini-val">Trend Notebook</span>
+                  </div>
+                </div>
+                <div class="project-tools" style="margin-top: var(--space-sm);">
+                  <span class="tool-tag">Python</span>
+                  <span class="tool-tag">Excel</span>
+                  <span class="tool-tag">Statistical Profiling</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)" title="https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EXPERIENCE & VIRTUAL INTERNSHIPS -->
+      <section id="experience" class="section section-soft">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Practical Exposure</span>
+            <h2 class="section-title">Virtual internships and applied financial simulations.</h2>
+            <p class="section-lede">
+              Hands-on experience across financial statement verification, ratio analysis, Power Query preparation, and
+              Power BI dashboarding in structured remote workflows.
+            </p>
+          </div>
+
+          <div class="exp-grid">
+            <article class="exp-card">
+              <div class="exp-meta">
+                <h3 class="exp-org">Incline Rise</h3>
+                <span class="chip" data-tone="info">Virtual · 2 Months</span>
+              </div>
+              <p class="exp-role">Research Intern (Financial &amp; MIS Analytics)</p>
+              <ul class="exp-list">
+                <li>Reviewed corporate financial statements and operational metrics to verify trends, maintain accurate analytical records, and ensure error-free reporting.</li>
+                <li>Performed financial ratio analysis in Excel covering profitability, liquidity, and efficiency, compiling standardised management summary reports.</li>
+              </ul>
+            </article>
+
+            <article class="exp-card">
+              <div class="exp-meta">
+                <h3 class="exp-org">Datheon</h3>
+                <span class="chip" data-tone="info">Virtual · 4 Weeks</span>
+              </div>
+              <p class="exp-role">Data Analytics &amp; Power BI Intern</p>
+              <ul class="exp-list">
+                <li>Applied structured data preparation and cleaning workflows to transform multi-table business datasets into validated reporting schemas.</li>
+                <li>Developed interactive Power BI dashboards and interpreted operational KPIs to highlight actionable commercial insights.</li>
+              </ul>
+            </article>
+
+            <article class="exp-card">
+              <div class="exp-meta">
+                <h3 class="exp-org">Bank of America (Forage)</h3>
+                <span class="chip" data-tone="neutral">Virtual · 5 Weeks</span>
+              </div>
+              <p class="exp-role">Investment Banking Virtual Experience</p>
+              <ul class="exp-list">
+                <li>Organised corporate financial profiles and historical statements within a structured analytical workflow.</li>
+                <li>Built an auditable Excel DCF valuation model complete with sensitivity checks and executive summary slides.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. VERIFIED CREDENTIALS -->
+      <section id="credentials" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Verified Credentials</span>
+            <h2 class="section-title">Industry certifications in BI, accounting, and Excel modelling.</h2>
+            <p class="section-lede">
+              Structured coursework and CPE-accredited training reinforcing core accounting standards, financial reporting,
+              business spreadsheets, and investment banking deliverables.
+            </p>
+          </div>
+
+          <div class="cred-grid">
+            <article class="cred-card">
+              <div>
+                <span class="cred-issuer">365 Financial Analyst</span>
+                <h3 class="cred-title">Power BI</h3>
+              </div>
+              <div class="cred-foot">
+                <span class="chip">Verified · CPE Credits</span>
+                <span class="cred-code">BI &amp; DAX</span>
+              </div>
+            </article>
+
+            <article class="cred-card">
+              <div>
+                <span class="cred-issuer">365 Financial Analyst</span>
+                <h3 class="cred-title">Accounting and Financial Statement Analysis</h3>
+              </div>
+              <div class="cred-foot">
+                <span class="chip">Verified · CPE Credits</span>
+                <span class="cred-code">3-Statement Analysis</span>
+              </div>
+            </article>
+
+            <article class="cred-card">
+              <div>
+                <span class="cred-issuer">365 Financial Analyst</span>
+                <h3 class="cred-title">Fundamentals of Financial Reporting</h3>
+              </div>
+              <div class="cred-foot">
+                <span class="chip">Verified · CPE Credits</span>
+                <span class="cred-code">IFRS / Reporting</span>
+              </div>
+            </article>
+
+            <article class="cred-card">
+              <div>
+                <span class="cred-issuer">Macquarie University (Coursera)</span>
+                <h3 class="cred-title">Excel Skills for Business Specialisation</h3>
+              </div>
+              <div class="cred-foot">
+                <span class="chip">Verified</span>
+                <span class="cred-code">ID: VH8PLVN1Y39R</span>
+              </div>
+            </article>
+
+            <article class="cred-card">
+              <div>
+                <span class="cred-issuer">Citi (Forage)</span>
+                <h3 class="cred-title">Investment Banking E-Job Simulation</h3>
+              </div>
+              <div class="cred-foot">
+                <span class="chip">Completed</span>
+                <span class="cred-code">IB Workflow</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. EDUCATION & RECRUITER CONTACT SECTION -->
+      <section id="contact" class="section section-soft">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Education &amp; Contact</span>
+            <h2 class="section-title">Academic foundation and direct recruiter channels.</h2>
+          </div>
+
+          <div class="edu-contact-grid">
+            <div class="edu-stack">
+              <article class="edu-card">
+                <div class="edu-top">
+                  <h3 class="edu-degree">Bachelor of Business Administration (BBA)</h3>
+                  <span class="edu-score">64.92%</span>
+                </div>
+                <p class="edu-school">Government Arts College, Dharmapuri · 2023 – 2026</p>
+              </article>
+
+              <article class="edu-card">
+                <div class="edu-top">
+                  <h3 class="edu-degree">Higher Secondary (Commerce &amp; History)</h3>
+                  <span class="edu-score">80.00%</span>
+                </div>
+                <p class="edu-school">Adhiyaman Govt. Boys Higher Secondary School · 2021 – 2023</p>
+              </article>
+
+              <article class="edu-card">
+                <div class="edu-top">
+                  <h3 class="edu-degree">Google Drive Project Repository</h3>
+                  <span class="chip" data-tone="info">All 8 Deliverables</span>
+                </div>
+                <p class="edu-school" style="margin-bottom: var(--space-sm);">
+                  Access the Excel DCF models, Power BI project files, and Python notebooks directly in one organised folder:
+                </p>
+                <p class="plain-url-box">https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link</p>
+                <button type="button" class="drive-link" onclick="copyExternalDestination('https://drive.google.com/drive/folders/1HJvlWCyRKCnZM0xoa6_H7GslT9n5CtQ7?usp=drive_link', 'Google Drive project folder URL', this)">
+                  <i data-lucide="folder-open" width="16" height="16" aria-hidden="true"></i>
+                  <span>Copy Google Drive Folder URL</span>
+                </button>
+              </article>
+            </div>
+
+            <div class="contact-panel">
+              <h3>Connect with Jaiakash Venkatesh</h3>
+              <p>
+                Available for immediate interviews for entry-level Financial Analyst, Business Analyst, MIS, and Power BI
+                opportunities.
+              </p>
+
+              <div class="contact-rows">
+                <div class="contact-row">
+                  <div class="contact-info">
+                    <i data-lucide="mail" width="18" height="18" aria-hidden="true"></i>
+                    <a href="mailto:jaiakash932@gmail.com">jaiakash932@gmail.com</a>
+                  </div>
+                  <button type="button" class="copy-btn" onclick="copyContact('jaiakash932@gmail.com', 'Email address')">
+                    Copy Email
+                  </button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-info">
+                    <i data-lucide="phone" width="18" height="18" aria-hidden="true"></i>
+                    <a href="tel:+918438651863">+918438651863</a>
+                  </div>
+                  <button type="button" class="copy-btn" onclick="copyContact('+918438651863', 'Phone number')">
+                    Copy Phone
+                  </button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-info">
+                    <i data-lucide="map-pin" width="18" height="18" aria-hidden="true"></i>
+                    <span>Dharmapuri, Tamil Nadu, India</span>
+                  </div>
+                  <span class="chip">Relocation Open</span>
+                </div>
+              </div>
+
+              <p class="plain-url-box">
+                LinkedIn: https://www.linkedin.com/in/jai-akash-venkatesh-54697526b<br>
+                GitHub: https://github.com/jaiakash932-boop
+              </p>
+
+              <p class="copy-status" id="copy-feedback" role="status" aria-live="polite"></p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" onclick="copyExternalDestination('https://www.linkedin.com/in/jai-akash-venkatesh-54697526b', 'LinkedIn profile URL', this)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                  </svg>
+                  <span>Copy LinkedIn Profile URL</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="copyExternalDestination('https://github.com/jaiakash932-boop', 'GitHub profile URL', this)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>Copy GitHub URL</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span><strong>Jaiakash Venkatesh</strong> · Business &amp; Financial Data Analytics Portfolio</span>
+        <span>Built with grounded project metrics · English (Australia)</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="action-toast" class="action-toast" role="status" aria-live="polite" data-visible="false"></div>
+
+  <script>
+    var activeChart = null;
+
+    var MODEL_DATASETS = {
+      capcom: {
+        title: `Capcom Co., Ltd. — 3-Statement & DCF Trajectory (FY2025A–FY2031E)`,
+        subtitle: `Source: Capcom IFRS Financial Results & DCF Model (¥ million) · Implied EV ¥1.81T · Target Price ¥4,565 (+4.77% upside)`,
+        labels: [`FY2025A`, `FY2026A`, `FY2027E`, `FY2028E`, `FY2029E`, `FY2030E`, `FY2031E`],
+        seriesA: {
+          label: `Net Sales (¥B)`,
+          data: [169.6, 195.4, 210.0, 226.8, 244.9, 263.3, 281.7]
+        },
+        seriesB: {
+          label: `Operating Profit / EBIT (¥B)`,
+          data: [65.8, 75.3, 83.0, 90.0, 97.7, 105.3, 112.7]
+        },
+        unitSuffix: `B`,
+        tableHtml: `
+          <p class="table-caption">WACC vs. Terminal Growth Sensitivity (¥ / Share)</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>WACC \\ TGR</th>
+                <th class="num">0.5%</th>
+                <th class="num">1.5% (Base)</th>
+                <th class="num">2.5%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>4.06%</strong></td>
+                <td class="num">¥4,727</td>
+                <td class="num">¥6,292</td>
+                <td class="num">¥9,866</td>
+              </tr>
+              <tr>
+                <td><strong>5.06% (Base)</strong></td>
+                <td class="num">¥3,720</td>
+                <td class="num highlight-cell">¥4,565</td>
+                <td class="num">¥6,071</td>
+              </tr>
+              <tr>
+                <td><strong>6.06%</strong></td>
+                <td class="num">¥3,076</td>
+                <td class="num">¥3,597</td>
+                <td class="num">¥4,410</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.78rem; color:var(--on-surface-variant); margin: var(--space-sm) 0 0 0;">
+            PV of UFCF: ¥249.6B · PV of Terminal Value: ¥1,557.1B · Cash: ¥102.8B · Shares: 418.3M
+          </p>
+        `
+      },
+      margin: {
+        title: `Corporate Financial & Margin Performance — Segment Actuals vs. Budget`,
+        subtitle: `Source: Corporate Margin Dashboard ($ million) · Net Sales $48.76M (+0.7%) · Operating Margin 13.77% (+86 bps)`,
+        labels: [`Small Business`, `Government`, `Enterprise`, `Midmarket`, `Channel Partners`],
+        seriesA: {
+          label: `Actual Net Sales ($M)`,
+          data: [20.74, 15.82, 10.24, 1.19, 0.77]
+        },
+        seriesB: {
+          label: `Actual Operating Profit ($M)`,
+          data: [2.56, 3.43, -0.20, 0.36, 0.57]
+        },
+        unitSuffix: `M`,
+        tableHtml: `
+          <p class="table-caption">Full-Year Segment Variance &amp; Operating Margin Rollup</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th class="num">Net Sales</th>
+                <th class="num">Op. Margin</th>
+                <th class="num">Profit Var</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Government</td>
+                <td class="num">$15.82M</td>
+                <td class="num">21.70%</td>
+                <td class="num highlight-cell">+$1.13M</td>
+              </tr>
+              <tr>
+                <td>Small Business</td>
+                <td class="num">$20.74M</td>
+                <td class="num">12.35%</td>
+                <td class="num">+$778K</td>
+              </tr>
+              <tr>
+                <td>Enterprise</td>
+                <td class="num">$10.24M</td>
+                <td class="num">-1.98%</td>
+                <td class="num">-$1.45M</td>
+              </tr>
+              <tr>
+                <td>Midmarket</td>
+                <td class="num">$1.19M</td>
+                <td class="num">29.89%</td>
+                <td class="num">-$41K</td>
+              </tr>
+              <tr>
+                <td>Channel Partners</td>
+                <td class="num">$0.77M</td>
+                <td class="num">73.48%</td>
+                <td class="num">+$43K</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.78rem; color:var(--on-surface-variant); margin: var(--space-sm) 0 0 0;">
+            High-discount tier compressed operating margin from 18.48% (None) down to 8.11% (High).
+          </p>
+        `
+      }
+    };
+
+    function getThemeToken(name, fallback) {
+      var val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function renderPreviewChart(modeKey) {
+      var canvas = document.getElementById('portfolioChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var ds = MODEL_DATASETS[modeKey];
+      if (!ds) return;
+
+      if (activeChart) {
+        activeChart.destroy();
+      }
+
+      var primaryColor = getThemeToken('--data-1', '#0b6b78');
+      var secondColor = getThemeToken('--data-2', '#2a7b4f');
+      var gridColor = getThemeToken('--outline-variant', '#d4e3eb');
+      var labelColor = getThemeToken('--on-surface-variant', '#445a66');
+
+      activeChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ds.labels,
+          datasets: [
+            {
+              label: ds.seriesA.label,
+              data: ds.seriesA.data,
+              backgroundColor: primaryColor,
+              borderRadius: 4
+            },
+            {
+              label: ds.seriesB.label,
+              data: ds.seriesB.data,
+              backgroundColor: secondColor,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: labelColor,
+                boxWidth: 12,
+                usePointStyle: false,
+                font: { family: 'Manrope, sans-serif', weight: '600', size: 12 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  var prefix = modeKey === 'capcom' ? '¥' : '$';
+                  return ctx.dataset.label + ': ' + prefix + ctx.parsed.y.toFixed(1) + ds.unitSuffix;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: labelColor, font: { family: 'Manrope, sans-serif', size: 11 } }
+            },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                color: labelColor,
+                font: { family: 'Manrope, sans-serif', size: 11 },
+                callback: function(value) {
+                  var prefix = modeKey === 'capcom' ? '¥' : '$';
+                  return prefix + value + ds.unitSuffix;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function switchModelPreview(modeKey) {
+      var ds = MODEL_DATASETS[modeKey];
+      if (!ds) return;
+
+      var titleEl = document.getElementById('preview-title');
+      var subEl = document.getElementById('preview-sub');
+      var tableEl = document.getElementById('preview-table-container');
+      var btnCapcom = document.getElementById('btn-mode-capcom');
+      var btnMargin = document.getElementById('btn-mode-margin');
+
+      if (titleEl) titleEl.textContent = ds.title;
+      if (subEl) subEl.textContent = ds.subtitle;
+      if (tableEl) tableEl.innerHTML = ds.tableHtml;
+
+      if (btnCapcom) btnCapcom.setAttribute('aria-pressed', modeKey === 'capcom' ? 'true' : 'false');
+      if (btnMargin) btnMargin.setAttribute('aria-pressed', modeKey === 'margin' ? 'true' : 'false');
+
+      renderPreviewChart(modeKey);
+    }
+
+    function filterProjects(category) {
+      var cards = document.querySelectorAll('#projects-grid .project-card');
+      var visibleCount = 0;
+
+      cards.forEach(function(card) {
+        var cardCat = card.getAttribute('data-category');
+        var show = category === 'all' || cardCat === category;
+        card.setAttribute('data-hidden', show ? 'false' : 'true');
+        if (show) visibleCount += 1;
+      });
+
+      var buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function(btn) {
+        var btnCat = btn.getAttribute('data-filter');
+        btn.setAttribute('aria-pressed', btnCat === category ? 'true' : 'false');
+      });
+
+      var countLabel = document.getElementById('project-count-label');
+      if (countLabel) {
+        countLabel.textContent = `Showing ` + visibleCount + ` of ` + cards.length + ` projects`;
+      }
+    }
+
+    var toastTimer = null;
+
+    function showToast(message) {
+      var toast = document.getElementById('action-toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.setAttribute('data-visible', 'true');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.setAttribute('data-visible', 'false');
+      }, 3200);
+    }
+
+    function copyExternalDestination(url, label, btnEl) {
+      var feedback = document.getElementById('copy-feedback');
+      var doneMsg = label + ` copied to clipboard: ` + url;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(url).then(function() {
+          if (feedback) feedback.textContent = doneMsg;
+          showToast(doneMsg);
+        }).catch(function() {
+          if (feedback) feedback.textContent = label + `: ` + url;
+          showToast(label + `: ` + url);
+        });
+      } else {
+        if (feedback) feedback.textContent = label + `: ` + url;
+        showToast(label + `: ` + url);
+      }
+      if (btnEl) {
+        var span = btnEl.querySelector('span');
+        if (span) {
+          var original = span.getAttribute('data-original-label') || span.textContent;
+          span.setAttribute('data-original-label', original);
+          span.textContent = `Copied URL`;
+          setTimeout(function() {
+            span.textContent = original;
+          }, 1800);
+        }
+      }
+    }
+
+    function copyContact(value, label) {
+      var feedback = document.getElementById('copy-feedback');
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(value).then(function() {
+          if (feedback) feedback.textContent = label + ` copied: ` + value;
+          showToast(label + ` copied: ` + value);
+        }).catch(function() {
+          if (feedback) feedback.textContent = label + `: ` + value;
+          showToast(label + `: ` + value);
+        });
+      } else {
+        if (feedback) feedback.textContent = label + `: ` + value;
+        showToast(label + `: ` + value);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      switchModelPreview('capcom');
+    });
+  </script>
+</body>
+</html>
